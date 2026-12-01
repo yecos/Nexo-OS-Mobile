@@ -42,3 +42,13 @@ Nexo App Center is a GTK3 ARM64 application with a curated compatibility manifes
 ### Kernel sandbox probes
 
 On the Samsung kernel 4.14.190, unshare -U returned EINVAL and unshare -m returned EPERM. The existing bwrap is a Python compatibility script; a successful trivial command through it does not establish isolation. Codex 0.172.0 with a private physical CODEX_HOME failed to construct its bubblewrap command (ENOENT), even for a read-only probe. No sandbox bypass was enabled. ChatGPT Desktop and VS Code/Electron remain pending. The responsive GTK app-center layout was revised in source; deployment of this revision was not confirmed. The Micro 2.0.15 ARM64 archive checksum passed on the build host; device installation is unverified.
+
+### Adreno 640 and native development tools
+
+S10 GPU probes confirmed accelerated direct GLX rendering, Freedreno FD640 OpenGL 4.3 and OpenGL ES 3.2, EGL on Wayland/X11/GBM, and Turnip Vulkan device API 1.3.359. The EGL device-platform probe still reports initialization failure. FFmpeg reports available acceleration backends, but decoding has not been benchmarked. /dev/kvm is unavailable. No graphics driver replacements or kernel changes were made.
+
+Micro 2.0.15 was installed from the checksum-verified upstream ARM64 archive, and its version and desktop entry passed. The compact GTK app center update was deployed. The opt-in install-apps.py recipe supports Micro and the app center with backups; its preview and syntax were tested on the development host, not a clean phone.
+
+Code-server 4.146.0 (Code 1.146.0) was downloaded from the official ARM64 release and verified against SHA-256 3df88f7f1feecce3583ab0109c5f6bf14f90ae3a44939b4257ccd9850ef37a6e. Version, HTTP health, password authentication, workbench HTML, and extension-host startup passed on the S10. A warning about the session IPC socket appeared; interactive editing/terminal and extension behavior require further testing. Nexo Code is available in the desktop menu. It is not the official VS Code Electron app.
+
+Run Nexo Code from the menu, then connect to http://127.0.0.1:18791 using a browser on the same device. Its launcher creates a private password-protected config at ~/.config/nexo-code/config.yaml, binds only to loopback, and runs in the foreground. No password is included in this repository. Stop the server with Ctrl+C. Do not expose it to the network. This prototype uses a browser client; the upstream guest browser's limited sandbox remains a separate security concern. ChatGPT Desktop and Codex sandbox support remain blocked.

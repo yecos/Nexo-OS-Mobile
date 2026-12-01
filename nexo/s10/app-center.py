@@ -8,8 +8,8 @@ from pathlib import Path
 home=Path.home()
 base=Path(__file__).resolve().parent
 manifest=json.loads((base/'app-center-manifest.json').read_text())['applications']
-labels={'version-verified':'Versión verificada','verified-cli':'CLI verificada','verified-core-chat':'Chat verificado','installed':'Instalado','repository-available':'En repositorio','dependency-blocked':'Bloqueado','untested':'Por probar','experimental':'Experimental','partial-bootstrap':'Instalación parcial'}
-desktop={'Micro':'nexo-micro.desktop','Nexo App Center':'nexo-app-center.desktop','Hermes Agent':'nexo-hermes.desktop','ChatGPT Desktop':'chatgpt.desktop','Visual Studio Code':'code.desktop'}
+labels={'server-verified':'Servidor verificado','version-verified':'Versión verificada','verified-cli':'CLI verificada','verified-core-chat':'Chat verificado','installed':'Instalado','repository-available':'En repositorio','dependency-blocked':'Bloqueado','untested':'Por probar','experimental':'Experimental','partial-bootstrap':'Instalación parcial'}
+desktop={'Nexo Code (VS Code Web)':'nexo-code.desktop','Micro':'nexo-micro.desktop','Nexo App Center':'nexo-app-center.desktop','Hermes Agent':'nexo-hermes.desktop','ChatGPT Desktop':'chatgpt.desktop','Visual Studio Code':'code.desktop'}
 class App(Gtk.Window):
  def __init__(self):
   super().__init__(title="Nexo App Center")

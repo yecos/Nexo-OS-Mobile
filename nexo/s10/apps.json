@@ -2,6 +2,12 @@
   "architecture": "aarch64",
   "applications": [
     {
+      "name": "Nexo Code (VS Code Web)",
+      "status": "server-verified",
+      "version": "4.146.0",
+      "note": "Code-server ARM64; server startup, extension host, password authentication, workbench HTML and menu entry verified. Editing and terminal interaction not yet visually tested. Loopback-only; browser client, not desktop Electron."
+    },
+    {
       "name": "Nexo App Center",
       "status": "installed",
       "note": "Native GTK3 app catalog, installed application launcher and read-only repository explorer. No automatic package changes."
@@ -108,9 +114,9 @@
     },
     {
       "name": "Micro",
-      "status": "experimental",
+      "status": "verified-cli",
       "version": "2.0.15",
-      "note": "Official ARM64 archive checksum verified on build host. Installation and runtime on S10 not yet confirmed."
+      "note": "Verified ARM64 archive; installed and version-tested on S10. Desktop menu entry verified."
     }
   ]
 }
