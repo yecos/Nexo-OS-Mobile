@@ -9,7 +9,7 @@ home=Path.home()
 base=Path(__file__).resolve().parent
 manifest=json.loads((base/'app-center-manifest.json').read_text())['applications']
 labels={'gui-verified':'Interfaz verificada','server-verified':'Servidor verificado','version-verified':'Versión verificada','verified-cli':'CLI verificada','verified-core-chat':'Chat verificado','installed':'Instalado','repository-available':'En repositorio','dependency-blocked':'Bloqueado','untested':'Por probar','experimental':'Experimental','partial-bootstrap':'Instalación parcial'}
-desktop={'Nexo Code (VS Code Web)':'nexo-code.desktop','Geany':'geany.desktop','Micro':'nexo-micro.desktop','Nexo App Center':'nexo-app-center.desktop','Hermes Agent':'nexo-hermes.desktop','ChatGPT Desktop':'chatgpt.desktop','Visual Studio Code':'code.desktop'}
+desktop={'Nexo Code (VS Code Web)':'nexo-code.desktop','Geany':'geany.desktop','Micro':'nexo-micro.desktop','Nexo App Center':'nexo-app-center.desktop','Hermes Workspace (Web)':'nexo-hermes-webapp.desktop','Hermes Agent':'nexo-hermes.desktop','ChatGPT Desktop':'chatgpt.desktop','Visual Studio Code':'code.desktop'}
 class App(Gtk.Window):
  def __init__(self):
   super().__init__(title="Nexo App Center")

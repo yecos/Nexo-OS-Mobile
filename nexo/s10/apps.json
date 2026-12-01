@@ -2,6 +2,12 @@
   "architecture": "aarch64",
   "applications": [
     {
+      "name": "Hermes Workspace (Web)",
+      "status": "server-verified",
+      "version": "0.23.5",
+      "note": "Official Desktop browser renderer built from matching release. Local HTTP 200, gateway status and one-use sign-in link generation verified. Interactive browser session and native Electron app not verified."
+    },
+    {
       "name": "Geany",
       "package": "geany",
       "status": "gui-verified",
