@@ -11,9 +11,9 @@
     {
       "name": "Hermes Agent",
       "source": "https://hermes-agent.nousresearch.com/docs/getting-started/installation",
-      "status": "partial-bootstrap",
+      "status": "verified-core-chat",
       "version": "0.23.5",
-      "note": "App-private run-directory cache works with explicit system Python. Temporary opt-in PM cache patch allowed isolated Python runtime dependencies to install. Full agent installation still incomplete; FFmpeg download exceeded bounded test. Original source restored."
+      "note": "Locked isolated core environment: 65 Python packages installed. Core imports, --version, --help, menu launcher and interactive chat through Nous Portal verified on S10. Managed PM completion still attempts incompatible cache paths; optional tools and update lifecycle remain unverified."
     },
     {
       "name": "Codex CLI",

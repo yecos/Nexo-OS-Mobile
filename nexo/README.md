@@ -30,3 +30,7 @@ Use isolated user-space tools and keep patched system libraries unchanged until 
 The stock Rust uv binary fails on guest-root temporary file persistence. A cache in the Android app's own private run directory and an explicit /usr/bin/python path allowed discovery. A temporary, opt-in Hermes PM cache override enabled the isolated runtime's Python dependency stage; FFmpeg download remained incomplete. The original Hermes source was restored. The experimental hermes-compat.py records the approach for review, not a completed installation.
 
 Node.js 26.14.0 and npm 11.21.3 were installed in user space from the official ARM64 archive with verified checksum. Node executes JavaScript and reports arm64/linux. No system packages or graphics drivers were changed.
+
+### Hermes core chat validation
+
+The S10 successfully installed 65 locked Python dependencies using uv with the app-private cache, explicit system Python and copy link mode. Core imports and CLI version/help passed. The user-space launcher and desktop entry opened Hermes, and interactive chat through Nous Portal returned responses. No credentials are included. The standalone core profile does not resolve the managed PM's automatic completion retry or optional tool installation; those remain open. The recorded installation recipe is experimental and not yet tested on a clean phone.
