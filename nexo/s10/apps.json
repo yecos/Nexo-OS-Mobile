@@ -2,10 +2,15 @@
   "architecture": "aarch64",
   "applications": [
     {
+      "name": "Nexo App Center",
+      "status": "installed",
+      "note": "Native GTK3 app catalog, installed application launcher and read-only repository explorer. No automatic package changes."
+    },
+    {
       "name": "ChatGPT Desktop",
       "source": "https://learn.chatgpt.com/docs/linux/linux-app",
       "status": "dependency-blocked",
-      "note": "Official ARM64 package signature verified. vulkan-swrast dependency missing and may conflict with patched Mesa; namespace sandbox support unverified. Not installed.",
+      "note": "Official ARM64 archive verified; vulkan-swrast missing and unshare -Ur fails with Invalid argument. Desktop not installed; normal sandbox must be supported first.",
       "version": "26.1120.50957"
     },
     {
@@ -18,7 +23,9 @@
     {
       "name": "Codex CLI",
       "source": "https://github.com/openai/codex",
-      "status": "untested"
+      "status": "version-verified",
+      "version": "0.172.0",
+      "note": "Verified official ARM64 archive and codex --version. PATH alias creation warns about read-only filesystem. Sandbox and agent tasks not validated; not exposed as an active launcher."
     },
     {
       "name": "Visual Studio Code",

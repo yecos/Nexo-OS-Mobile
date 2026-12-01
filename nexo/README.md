@@ -34,3 +34,7 @@ Node.js 26.14.0 and npm 11.21.3 were installed in user space from the official A
 ### Hermes core chat validation
 
 The S10 successfully installed 65 locked Python dependencies using uv with the app-private cache, explicit system Python and copy link mode. Core imports and CLI version/help passed. The user-space launcher and desktop entry opened Hermes, and interactive chat through Nous Portal returned responses. No credentials are included. The standalone core profile does not resolve the managed PM's automatic completion retry or optional tool installation; those remain open. The recorded installation recipe is experimental and not yet tested on a clean phone.
+
+### Native app center and Codex probe
+
+Nexo App Center is a GTK3 ARM64 application with a curated compatibility manifest, Gio desktop launchers and read-only package browsing. Its initial launch and menu registration were verified on the S10. No package installation/removal is automated. Codex CLI 0.172.0 passed the official ARM64 archive checksum and version probe; agent execution and sandbox compatibility are not validated. ChatGPT Desktop remains blocked by missing vulkan-swrast and the failed user-namespace probe.
