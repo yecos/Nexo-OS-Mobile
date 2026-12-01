@@ -1,0 +1,53 @@
+-- NEXO_S10_KEYS
+hl.unbind("SUPER + SPACE")
+o.bind("SUPER + SPACE", "Nexo menu", hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo toggle"))
+hl.unbind("ALT + SPACE")
+o.bind("ALT + SPACE", "Nexo menu (alternativo)", hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo toggle"))
+hl.unbind("SUPER + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "Archivos", hl.dsp.exec_cmd("env GSK_RENDERER=cairo nautilus --new-window"))
+
+-- NEXO_S10_PREMIUM
+hl.unbind("SUPER + SHIFT + B")
+o.bind("SUPER + SHIFT + B","Browser",hl.dsp.exec_cmd("brave-origin"))
+hl.unbind("SUPER + SHIFT + RETURN")
+o.bind("SUPER + SHIFT + RETURN","Browser",hl.dsp.exec_cmd("brave-origin"))
+hl.unbind("SUPER + SHIFT + N")
+o.bind("SUPER + SHIFT + N","Editor",hl.dsp.exec_cmd("foot -e nvim"))
+hl.unbind("SUPER + ALT + SPACE")
+o.bind("SUPER + ALT + SPACE","Apps",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo apps"))
+
+-- NEXO_V2_ROUTES
+hl.unbind("SUPER + CTRL + A")
+o.bind("SUPER + CTRL + A","Nexo audio",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route audio"))
+hl.unbind("SUPER + CTRL + T")
+o.bind("SUPER + CTRL + T","Nexo style",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route style"))
+hl.unbind("SUPER + CTRL + SPACE")
+o.bind("SUPER + CTRL + SPACE","Nexo style",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route style"))
+hl.unbind("SUPER + CTRL + W")
+o.bind("SUPER + CTRL + W","Nexo style",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route style"))
+hl.unbind("SUPER + SHIFT + CTRL + SPACE")
+o.bind("SUPER + SHIFT + CTRL + SPACE","Nexo style",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route style"))
+hl.unbind("SUPER + CTRL + C")
+o.bind("SUPER + CTRL + C","Nexo trigger",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route trigger"))
+hl.unbind("SUPER + CTRL + H")
+o.bind("SUPER + CTRL + H","Nexo hardware",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route hardware"))
+hl.unbind("SUPER + CTRL + B")
+o.bind("SUPER + CTRL + B","Nexo hardware",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route hardware"))
+hl.unbind("SUPER + CTRL + N")
+o.bind("SUPER + CTRL + N","Nexo hardware",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route hardware"))
+hl.unbind("SUPER + CTRL + D")
+o.bind("SUPER + CTRL + D","Nexo setup",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route setup"))
+hl.unbind("SUPER + ESCAPE")
+o.bind("SUPER + ESCAPE","Nexo system",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route system"))
+hl.unbind("SUPER + CTRL + P")
+o.bind("SUPER + CTRL + P","Nexo system",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route system"))
+hl.unbind("SUPER + CTRL + O")
+o.bind("SUPER + CTRL + O","Nexo setup",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route setup"))
+
+-- NEXO_V3_ROUTES
+hl.unbind("SUPER + CTRL + V")
+o.bind("SUPER + CTRL + V","Clipboard",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo route clipboard"))
+
+-- NEXO_KEY_FIX
+hl.unbind("CTRL + ALT + SPACE")
+o.bind("CTRL + ALT + SPACE","Nexo menu alternate",hl.dsp.exec_cmd("quickshell ipc -p /root/.config/nexo-s10 call nexo toggle"))
