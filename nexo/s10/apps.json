@@ -2,10 +2,17 @@
   "architecture": "aarch64",
   "applications": [
     {
+      "name": "Geany",
+      "package": "geany",
+      "status": "gui-verified",
+      "version": "2.1-2",
+      "note": "Trusted Arch ARM signature; installed from local cache without upgrading existing packages. All 486 files present; sample Python document opened in Hyprland. Post-install hook reported SIGSYS; investigate before further package transactions."
+    },
+    {
       "name": "Nexo Code (VS Code Web)",
       "status": "server-verified",
       "version": "4.146.0",
-      "note": "Code-server ARM64; server startup, extension host, password authentication, workbench HTML and menu entry verified. Editing and terminal interaction not yet visually tested. Loopback-only; browser client, not desktop Electron."
+      "note": "ARM64 server, authenticated workbench and extension host verified; bundled node-pty spawned Bash and executed a test command. Browser editing and integrated terminal UI remain untested."
     },
     {
       "name": "Nexo App Center",
