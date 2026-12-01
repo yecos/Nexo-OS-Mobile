@@ -24,3 +24,9 @@ Next milestones: clean install/rollback, application compatibility matrix, Herme
 - Existing Arch ARM package indexes resolve dependencies, but several package URLs return 404. No system packages were updated. Do not bypass signatures or force a partial upgrade.
 
 Use isolated user-space tools and keep patched system libraries unchanged until a reproducible package snapshot is available.
+
+### Additional compatibility tests
+
+The stock Rust uv binary fails on guest-root temporary file persistence. A cache in the Android app's own private run directory and an explicit /usr/bin/python path allowed discovery. A temporary, opt-in Hermes PM cache override enabled the isolated runtime's Python dependency stage; FFmpeg download remained incomplete. The original Hermes source was restored. The experimental hermes-compat.py records the approach for review, not a completed installation.
+
+Node.js 26.14.0 and npm 11.21.3 were installed in user space from the official ARM64 archive with verified checksum. Node executes JavaScript and reports arm64/linux. No system packages or graphics drivers were changed.

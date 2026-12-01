@@ -11,9 +11,9 @@
     {
       "name": "Hermes Agent",
       "source": "https://hermes-agent.nousresearch.com/docs/getting-started/installation",
-      "status": "dependency-blocked",
+      "status": "partial-bootstrap",
       "version": "0.23.5",
-      "note": "Clean checkout verified; pinned uv 0.13.5 executes, but Python discovery fails on temporary-file lock creation under fakechroot."
+      "note": "App-private run-directory cache works with explicit system Python. Temporary opt-in PM cache patch allowed isolated Python runtime dependencies to install. Full agent installation still incomplete; FFmpeg download exceeded bounded test. Original source restored."
     },
     {
       "name": "Codex CLI",
@@ -35,8 +35,9 @@
     {
       "name": "Node.js",
       "package": "nodejs",
-      "status": "repository-download-blocked",
-      "note": "Existing repository snapshot returns HTTP 404. No system upgrade attempted."
+      "status": "verified-cli",
+      "note": "Official ARM64 archive checksum verified; node reports arm64 linux, executes JavaScript, and npm 11.21.3 reports its version.",
+      "version": "26.14.0"
     },
     {
       "name": "Python",
