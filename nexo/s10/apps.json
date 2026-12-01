@@ -10,7 +10,7 @@
       "name": "ChatGPT Desktop",
       "source": "https://learn.chatgpt.com/docs/linux/linux-app",
       "status": "dependency-blocked",
-      "note": "Official ARM64 archive verified; vulkan-swrast missing and unshare -Ur fails with Invalid argument. Desktop not installed; normal sandbox must be supported first.",
+      "note": "Official ARM64 archive verified. User namespace probe returns EINVAL, mount namespace probe returns EPERM; the provided bwrap is a compatibility script, not proof of kernel isolation. vulkan-swrast missing. Not installed.",
       "version": "26.1120.50957"
     },
     {
@@ -25,7 +25,7 @@
       "source": "https://github.com/openai/codex",
       "status": "version-verified",
       "version": "0.172.0",
-      "note": "Verified official ARM64 archive and codex --version. PATH alias creation warns about read-only filesystem. Sandbox and agent tasks not validated; not exposed as an active launcher."
+      "note": "Official ARM64 binary version verified. With an app-private CODEX_HOME, the read-only sandbox probe fails to build the bubblewrap command (ENOENT). Agent execution remains disabled."
     },
     {
       "name": "Visual Studio Code",
@@ -105,6 +105,12 @@
       "name": "Syncthing",
       "package": "syncthing",
       "status": "repository-available"
+    },
+    {
+      "name": "Micro",
+      "status": "experimental",
+      "version": "2.0.15",
+      "note": "Official ARM64 archive checksum verified on build host. Installation and runtime on S10 not yet confirmed."
     }
   ]
 }

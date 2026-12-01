@@ -38,3 +38,7 @@ The S10 successfully installed 65 locked Python dependencies using uv with the a
 ### Native app center and Codex probe
 
 Nexo App Center is a GTK3 ARM64 application with a curated compatibility manifest, Gio desktop launchers and read-only package browsing. Its initial launch and menu registration were verified on the S10. No package installation/removal is automated. Codex CLI 0.172.0 passed the official ARM64 archive checksum and version probe; agent execution and sandbox compatibility are not validated. ChatGPT Desktop remains blocked by missing vulkan-swrast and the failed user-namespace probe.
+
+### Kernel sandbox probes
+
+On the Samsung kernel 4.14.190, unshare -U returned EINVAL and unshare -m returned EPERM. The existing bwrap is a Python compatibility script; a successful trivial command through it does not establish isolation. Codex 0.172.0 with a private physical CODEX_HOME failed to construct its bubblewrap command (ENOENT), even for a read-only probe. No sandbox bypass was enabled. ChatGPT Desktop and VS Code/Electron remain pending. The responsive GTK app-center layout was revised in source; deployment of this revision was not confirmed. The Micro 2.0.15 ARM64 archive checksum passed on the build host; device installation is unverified.
