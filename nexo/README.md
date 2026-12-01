@@ -15,3 +15,12 @@ Andromarchy's Android kernel and fakechroot constraints still apply. Software Qt
 The upstream project and its license are preserved. Nexo changes are GPL-3.0. See the upstream README and LICENSE for original credits, including Andromarchy, Omarchy, anland-termux and their dependencies.
 
 Next milestones: clean install/rollback, application compatibility matrix, Hermes Agent and official ChatGPT Linux package validation, keyboard testing and GPU improvements.
+
+### ARM64 validation update — December 1, 2026
+
+- GitHub CLI 2.106.0: upstream ARM64 archive SHA-256 verified; executable installed in user space and `gh --version` succeeds.
+- Hermes Agent 0.23.5: clean release checkout; pinned ARM64 uv 0.13.5 passes version test. Dependency bootstrap fails because temporary-file lock persistence returns ENOENT, including with an absolute cache directory.
+- ChatGPT Desktop: official ARM64 package signature verified, not installed. The missing vulkan-swrast dependency and unavailable user namespace support require further compatibility testing before safe use.
+- Existing Arch ARM package indexes resolve dependencies, but several package URLs return 404. No system packages were updated. Do not bypass signatures or force a partial upgrade.
+
+Use isolated user-space tools and keep patched system libraries unchanged until a reproducible package snapshot is available.
