@@ -1,0 +1,135 @@
+{
+  "architecture": "aarch64",
+  "applications": [
+    {
+      "name": "Hermes Workspace (Web)",
+      "status": "server-verified",
+      "version": "0.23.5",
+      "note": "Official Desktop browser renderer built from matching release. Local HTTP 200, gateway status and one-use sign-in link generation verified. Interactive browser session and native Electron app not verified."
+    },
+    {
+      "name": "Geany",
+      "package": "geany",
+      "status": "gui-verified",
+      "version": "2.1-2",
+      "note": "Trusted Arch ARM signature; installed from local cache without upgrading existing packages. All 486 files present; sample Python document opened in Hyprland. Post-install hook reported SIGSYS; investigate before further package transactions."
+    },
+    {
+      "name": "Nexo Code (VS Code Web)",
+      "status": "server-verified",
+      "version": "4.146.0",
+      "note": "ARM64 server, authenticated workbench and extension host verified; bundled node-pty spawned Bash and executed a test command. Browser editing and integrated terminal UI remain untested."
+    },
+    {
+      "name": "Nexo App Center",
+      "status": "installed",
+      "note": "Native GTK3 app catalog, installed application launcher and read-only repository explorer. No automatic package changes."
+    },
+    {
+      "name": "ChatGPT Desktop",
+      "source": "https://learn.chatgpt.com/docs/linux/linux-app",
+      "status": "dependency-blocked",
+      "note": "Official ARM64 archive verified. User namespace probe returns EINVAL, mount namespace probe returns EPERM; the provided bwrap is a compatibility script, not proof of kernel isolation. vulkan-swrast missing. Not installed.",
+      "version": "26.1120.50957"
+    },
+    {
+      "name": "Hermes Agent",
+      "source": "https://hermes-agent.nousresearch.com/docs/getting-started/installation",
+      "status": "verified-core-chat",
+      "version": "0.23.5",
+      "note": "Locked isolated core environment: 65 Python packages installed. Core imports, --version, --help, menu launcher and interactive chat through Nous Portal verified on S10. Managed PM completion still attempts incompatible cache paths; optional tools and update lifecycle remain unverified."
+    },
+    {
+      "name": "Codex CLI",
+      "source": "https://github.com/openai/codex",
+      "status": "version-verified",
+      "version": "0.172.0",
+      "note": "Official ARM64 binary version verified. With an app-private CODEX_HOME, the read-only sandbox probe fails to build the bubblewrap command (ENOENT). Agent execution remains disabled."
+    },
+    {
+      "name": "Visual Studio Code",
+      "source": "https://code.visualstudio.com/",
+      "status": "untested"
+    },
+    {
+      "name": "GitHub CLI",
+      "package": "github-cli",
+      "status": "verified-cli",
+      "version": "2.106.0",
+      "note": "Official ARM64 binary verified and installed in ~/.local/bin/gh; authentication not configured."
+    },
+    {
+      "name": "Node.js",
+      "package": "nodejs",
+      "status": "verified-cli",
+      "note": "Official ARM64 archive checksum verified; node reports arm64 linux, executes JavaScript, and npm 11.21.3 reports its version.",
+      "version": "26.14.0"
+    },
+    {
+      "name": "Python",
+      "package": "python",
+      "status": "installed"
+    },
+    {
+      "name": "LibreOffice",
+      "package": "libreoffice-fresh",
+      "status": "repository-available"
+    },
+    {
+      "name": "GIMP",
+      "package": "gimp",
+      "status": "repository-available"
+    },
+    {
+      "name": "Inkscape",
+      "package": "inkscape",
+      "status": "repository-available"
+    },
+    {
+      "name": "Krita",
+      "package": "krita",
+      "status": "repository-available"
+    },
+    {
+      "name": "FreeCAD",
+      "package": "freecad",
+      "status": "repository-available"
+    },
+    {
+      "name": "Godot",
+      "package": "godot",
+      "status": "repository-available"
+    },
+    {
+      "name": "QGIS",
+      "package": "qgis",
+      "status": "repository-available"
+    },
+    {
+      "name": "VLC",
+      "package": "vlc",
+      "status": "repository-available"
+    },
+    {
+      "name": "Audacity",
+      "package": "audacity",
+      "status": "repository-available"
+    },
+    {
+      "name": "Rclone",
+      "package": "rclone",
+      "status": "repository-available"
+    },
+    {
+      "name": "Syncthing",
+      "package": "syncthing",
+      "status": "repository-available"
+    },
+    {
+      "name": "Micro",
+      "status": "verified-cli",
+      "version": "2.0.15",
+      "note": "Verified ARM64 archive; installed and version-tested on S10. Desktop menu entry verified."
+    }
+  ]
+}

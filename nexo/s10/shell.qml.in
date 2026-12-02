@@ -1,0 +1,248 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import Quickshell.Services.Pipewire
+import Quickshell.Services.Notifications
+import Quickshell
+import Quickshell.Wayland
+import Quickshell.Hyprland
+import Quickshell.Io
+ShellRoot {
+ id: root
+ property string base: "/root/.config/nexo-s10"
+ property var data: INITIAL_DATA
+ property var palette: data.palette
+ property string bg: palette.background || "#1a1b26"
+ property string fg: palette.foreground || "#a9b1d6"
+ property string accent: palette.accent || "#7aa2f7"
+ property string muted: root.fg
+ property string raised: palette.lighter_background || "#24283b"
+ property string dark: palette.dark_background || "#13141c"
+ property string mono: "JetBrainsMono Nerd Font"
+ property string page: ""
+ property string query: ""
+ property int chosen: 0
+ property bool dockOpen: false
+ property string clock: Qt.formatDateTime(new Date(),"ddd d MMM  HH:mm")
+ readonly property var sink: Pipewire.defaultAudioSink
+ readonly property var mic: Pipewire.defaultAudioSource
+ PwObjectTracker {objects:[root.sink,root.mic].filter(n=>n)}
+ property var statusData: ({})
+ property var clipItems: []
+ property var notices: []
+ property string toastTitle: ""
+ property string toastBody: ""
+ FileView {id:statusFile;path:root.base+"/status.json";printErrors:false;onLoaded:{try{root.statusData=JSON.parse(text())}catch(e){}}}
+ FileView {id:clipFile;path:root.base+"/clipboard-session.json";printErrors:false;onLoaded:{try{root.clipItems=JSON.parse(text())}catch(e){}}}
+ Timer {interval:5000;running:true;repeat:true;onTriggered:{statusFile.reload();if(root.page==="clipboard")clipFile.reload()}}
+ Timer {id:toastTimer;interval:4500;onTriggered:root.toastTitle=""}
+ NotificationServer {keepOnReload:false;bodyMarkupSupported:false;actionsSupported:false;imageSupported:false;persistenceSupported:false
+  onNotification:function(n) {
+   root.toastTitle=String(n.summary||n.appName||"Notificación").slice(0,120)
+   root.toastBody=String(n.body||"").slice(0,280)
+   root.notices=[{name:root.toastTitle,detail:root.toastBody,glyph:"󰂚"}].concat(root.notices).slice(0,20)
+   toastTimer.restart()
+  }
+ }
+ property var clipRows: [{name:"Guardar texto actual",detail:"Solo guarda al pulsar; máximo 20 elementos",glyph:"󰆏",cmd:"python /root/.config/nexo-s10/desktop-tools.py clip-save",stay:true},{name:"Borrar historial",detail:"Eliminar todos los textos guardados",glyph:"󰩺",cmd:"python /root/.config/nexo-s10/desktop-tools.py clip-clear",stay:true}].concat(clipItems.map((v,i)=>({name:v.replace(/\s+/g," ").slice(0,85),detail:"Copiar al portapapeles",glyph:"󰅌",cmd:"python /root/.config/nexo-s10/desktop-tools.py clip-copy "+i})))
+ property string title: ToplevelManager.activeToplevel ? (ToplevelManager.activeToplevel.title || "") : ""
+ property var sections: [
+  {name:"Apps",detail:"Aplicaciones instaladas",glyph:"󰀻",page:"apps"},
+  {name:"Learn",detail:"Atajos del escritorio",glyph:"󰌌",page:"learn"},
+  {name:"Appearance",detail:"Temas y fondos originales",glyph:"󰏘",page:"style"},
+  {name:"Trigger",detail:"Acciones rápidas",glyph:"󱓞",page:"trigger"},
+  {name:"Setup",detail:"Audio y configuración",glyph:"󰒓",page:"setup"},
+  {name:"Install",detail:"Software y paquetes",glyph:"󰏖",page:"install"},
+  {name:"Remove",detail:"Administrar software instalado",glyph:"󰭌",page:"remove"},
+  {name:"Update",detail:"Actualizar catálogo y revisar versiones",glyph:"󰑐",page:"update"},
+  {name:"About",detail:"Información del sistema",glyph:"󰋼",cmd:"foot -e bash -c 'uname -a; free -h; read -r'"},
+  {name:"System",detail:"Herramientas y sesión",glyph:"󰍛",page:"system"}]
+ property var shortcutsFallback: [
+  {name:"SUPER + SPACE",detail:"Menú de Omarchy",glyph:"󰌌"},
+  {name:"SUPER + ENTER",detail:"Terminal",glyph:"󰆍"},
+  {name:"SUPER + SHIFT + F",detail:"Archivos",glyph:"󰉋"},
+  {name:"SUPER + SHIFT + B",detail:"Navegador",glyph:"󰖟"},
+  {name:"SUPER + W",detail:"Cerrar ventana",glyph:"󰖭"},
+  {name:"SUPER + F",detail:"Pantalla completa",glyph:"󰊓"},
+  {name:"SUPER + 1…5",detail:"Escritorios",glyph:"󰍹"},
+  {name:"SUPER + flechas",detail:"Cambiar foco",glyph:"󰁕"},
+  {name:"ALT + SPACE",detail:"Menú alternativo",glyph:"󰌌"}]
+ property var settings: [
+  {name:"Subir volumen",detail:"PipeWire · +5%",glyph:"󰕾",cmd:"wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"},
+  {name:"Bajar volumen",detail:"PipeWire · −5%",glyph:"󰖀",cmd:"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"},
+  {name:"Silenciar audio",detail:"Activar / desactivar",glyph:"󰖁",cmd:"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"},
+  {name:"Dispositivos de audio",detail:"Estado y salidas",glyph:"󰓃",cmd:"foot -e bash -c 'wpctl status; read -r'"},
+  {name:"Teclado",detail:"Configuración Hyprland",glyph:"󰌌",cmd:"foot -e nvim /root/.config/hypr/input.lua"},
+  {name:"Pantallas",detail:"Resolución y monitores",glyph:"󰍹",cmd:"foot -e bash -c 'hyprctl monitors; read -r'"}]
+ property var install: [
+  {name:"Tienda de aplicaciones",detail:"GNOME Software · compatibilidad variable",glyph:"󰏖",cmd:"env GSK_RENDERER=cairo gnome-software"},
+  {name:"Paquetes Arch ARM",detail:"Explorar paquetes disponibles",glyph:"󰣇",cmd:"foot -e python /root/.config/nexo-s10/desktop-tools.py packages browse"},
+  {name:"Actualizar catálogo",detail:"Detectar aplicaciones nuevas",glyph:"󰑐",cmd:"python /root/.config/nexo-s10/catalog.py"}]
+ property var system: [
+  {name:"Monitor del sistema",detail:"CPU, RAM y procesos",glyph:"󰍛",cmd:"foot -e btop"},
+  {name:"Terminal",detail:"Arch Linux ARM64",glyph:"󰆍",cmd:"foot"},
+  {name:"Información",detail:"Sistema y memoria",glyph:"󰋼",cmd:"foot -e bash -c 'uname -a; free -h; read -r'"},
+  {name:"Configuración",detail:"Atajos Hyprland",glyph:"󰒓",cmd:"foot -e nvim /root/.config/hypr/bindings.lua"},
+  {name:"Volver al escritorio",detail:"Cerrar este menú",glyph:"󰖯",page:""}]
+ property var source: page==="clipboard" ? clipRows : page==="notifications" ? [{name:"Limpiar notificaciones",detail:"Borrar historial de esta sesión",glyph:"󰩺",clearNotices:true}].concat(notices) : page==="root" ? sections : page==="apps" ? data.apps : page==="style" ? [{name:"Siguiente fondo",detail:"Cambiar fondo del tema actual",glyph:"󰸉",cmd:"python /root/.config/nexo-s10/catalog.py wallpaper",stay:true}].concat(data.themes) : page==="learn" ? (data.bindings || shortcutsFallback) : page==="setup" ? [{name:"Audio",detail:"Volumen y micrófono",glyph:"󰕾",page:"audio"},{name:"Red y Bluetooth",detail:"Administrados por Android",glyph:"󰖩",page:"hardware"},{name:"Pantallas",detail:"Información de monitores",glyph:"󰍹",cmd:"foot -e bash -c 'hyprctl monitors; read -r'"}].concat(settings) : page==="install" ? install : page==="system" ? system : page==="hardware" ? [{name:"Batería",detail:(statusData.battery||"—")+"% · "+(statusData.temperature?Number(statusData.temperature)/10+" °C":"—"),glyph:"󰁹"},{name:"Red",detail:"Wi-Fi y Bluetooth se controlan desde DeX / Android",glyph:"󰖩",cmd:"foot -e bash -c 'ip route; read -r'"}] : page==="audio" ? [] : page==="trigger" ? [{name:"Portapapeles",detail:"Historial manual privado",glyph:"󰅌",page:"clipboard"},{name:"Notificaciones",detail:"Mensajes de esta sesión",glyph:"󰂚",page:"notifications"}].concat(data.triggers) : page==="remove" ? [{name:"Software instalado",detail:"Consultar paquetes instalados",glyph:"󰏖",cmd:"foot -e python /root/.config/nexo-s10/desktop-tools.py packages installed"}] : page==="update" ? [{name:"Actualizar catálogo",detail:"Detectar apps instaladas",glyph:"󰑐",cmd:"python /root/.config/nexo-s10/catalog.py",stay:true},{name:"Versiones instaladas",detail:"Revisar paquetes sin modificarlos",glyph:"󰣇",cmd:"foot -e python /root/.config/nexo-s10/desktop-tools.py packages installed"}] : []
+ property var matches: query.trim().length && page==="clipboard" ? clipRows : page==="notifications" ? [{name:"Limpiar notificaciones",detail:"Borrar historial de esta sesión",glyph:"󰩺",clearNotices:true}].concat(notices) : page==="root" ? sections.concat(data.apps).filter(matchesQuery) : source.filter(matchesQuery)
+ function matchesQuery(a) { return (a.name+" "+(a.detail||"")+" "+(a.id||"")).toLowerCase().indexOf(query.toLowerCase())>=0 }
+ function open(p) { page=p; query=""; chosen=0; if(p){focusTimer.restart();if(p==="clipboard")clipFile.reload()} }
+ Timer {id:focusTimer;interval:100;onTriggered:if(root.page!=="audio") search.forceActiveFocus()}
+ function toggle() { if(page) open(""); else open("root") }
+ function launch(cmd) { Hyprland.dispatch('hl.dsp.exec_cmd('+JSON.stringify(cmd)+')') }
+ function workspace(n) { Hyprland.dispatch('hl.dsp.focus({workspace='+JSON.stringify(String(n))+'})') }
+ function action(a) { if(!a)return; if(a.clearNotices){notices=[];toastTitle="";return} if(a.page!==undefined)open(a.page); else if(a.cmd){if(!a.stay)open("");launch(a.cmd)} }
+ function app(id) { return data.apps.find(a=>a.id===id) }
+ function loadData() { try {var d=JSON.parse(catalog.text());if(d.apps && d.palette)data=d} catch(e){} }
+ FileView { id: catalog; path: root.base+"/catalog.json"; watchChanges: true; printErrors:false; onLoaded:root.loadData(); onFileChanged:reload() }
+ Timer { interval:3000; repeat:true; running:true; onTriggered:catalog.reload() }
+ Timer { interval:15000; repeat:true; running:true; onTriggered:root.clock=Qt.formatDateTime(new Date(),"ddd d MMM  HH:mm") }
+ onQueryChanged: chosen=0
+ IpcHandler { target:"nexo"; function toggle(): void {root.toggle()} function ping(): string{return "ready"} function apps(): void {root.open("apps")} function style(): void{root.open("style")} function setup(): void{root.open("setup")} function dock(): void{root.dockOpen=!root.dockOpen} function route(p:string): void{root.open(p)} }
+ component IconButton: Rectangle {
+  id: ib
+  property string glyph:""; property string tip:""; property bool active:false
+  signal pressed()
+  implicitWidth:34; implicitHeight:28; radius:5
+  color: active ? root.accent : mouse.containsMouse ? root.raised : "transparent"
+  Text {anchors.centerIn:parent; text:ib.glyph; font.family:root.mono; font.pixelSize:15; color:ib.active?root.bg:root.fg}
+  MouseArea{id:mouse;anchors.fill:parent;hoverEnabled:true;cursorShape:Qt.PointingHandCursor;onClicked:ib.pressed()}
+ }
+ PanelWindow {
+  anchors {top:true;bottom:true;left:true;right:true}
+  exclusionMode:ExclusionMode.Ignore
+  WlrLayershell.layer:WlrLayer.Background
+  WlrLayershell.namespace:"nexo-s10-background"
+  WlrLayershell.keyboardFocus:WlrKeyboardFocus.None
+  color:root.bg
+  Image {anchors.fill:parent;source:root.data.wallpaper;fillMode:Image.PreserveAspectCrop;sourceSize.width:1280;sourceSize.height:720;asynchronous:true}
+ }
+ PanelWindow {
+  id:bar
+  anchors{top:true;left:true;right:true}
+  implicitHeight:30;exclusiveZone:30
+  WlrLayershell.layer:WlrLayer.Top
+  WlrLayershell.namespace:"nexo-s10-bar"
+  color:root.bg
+  Row {anchors.left:parent.left;anchors.leftMargin:6;anchors.verticalCenter:parent.verticalCenter;spacing:2
+   IconButton {glyph:"󰣇";onPressed:root.toggle()}
+   Repeater {model:Math.max(5,...Hyprland.workspaces.values.map(w=>w.id).filter(n=>n>0&&n<=10));IconButton {required property int index;implicitWidth:28;glyph:String(index+1);active:Hyprland.focusedWorkspace?.id===index+1;onPressed:root.workspace(index+1)}}
+   Rectangle {width:1;height:16;anchors.verticalCenter:parent.verticalCenter;color:root.muted;opacity:.5}
+   Text {visible:bar.width>900;anchors.verticalCenter:parent.verticalCenter;width:Math.min(220,bar.width*.18);elide:Text.ElideRight;text:root.title;color:root.fg;font.family:root.mono;font.pixelSize:11}
+  }
+  Text {anchors.centerIn:parent;visible:bar.width>=700;text:root.clock;color:root.fg;font.family:root.mono;font.pixelSize:12}
+  Row {anchors.right:parent.right;anchors.rightMargin:5;anchors.verticalCenter:parent.verticalCenter;spacing:1
+   IconButton {visible:bar.width>=900;glyph:"󰆍";onPressed:root.launch("foot")}
+   IconButton {visible:bar.width>=900;glyph:"󰉋";onPressed:root.launch("env GSK_RENDERER=cairo nautilus --new-window")}
+   IconButton {glyph:"󰏘";onPressed:root.open("style")}
+   IconButton {glyph:root.sink?.audio?.muted?"󰖁":"󰕾";onPressed:root.open("audio")}
+   IconButton {glyph:root.statusData.wifi?"󰖩":"󰖪";onPressed:root.open("hardware")}
+   IconButton {visible:bar.width>=900;glyph:"󰂚";active:root.notices.length>0;onPressed:root.open("notifications")}
+   IconButton {visible:bar.width>=900;glyph:"󰅌";onPressed:root.open("clipboard")}
+   Text {anchors.verticalCenter:parent.verticalCenter;visible:!!root.statusData.battery;text:(root.statusData.charging?"󰂄 ":"󰁹 ")+root.statusData.battery+"%";color:Number(root.statusData.battery)<20?"#e0af68":root.fg;font.family:root.mono;font.pixelSize:12}
+   IconButton {glyph:"󰍛";onPressed:root.open("system")}
+   IconButton {glyph:"󰀻";onPressed:root.dockOpen=!root.dockOpen}
+  }
+ }
+ PanelWindow {
+  id:dock
+  visible:root.dockOpen || (!root.title && !root.page)
+  anchors{bottom:true}
+  margins{bottom:61}
+  implicitHeight:58;implicitWidth:Math.min(330, screen?screen.width-20:330)
+  exclusionMode:ExclusionMode.Ignore
+  WlrLayershell.layer:WlrLayer.Top
+  WlrLayershell.namespace:"nexo-s10-dock"
+  color:"transparent"
+  Rectangle {anchors.fill:parent;color:root.bg;border.color:root.muted;border.width:1;radius:11}
+  Row {anchors.centerIn:parent;spacing:7
+   Repeater {model:[{glyph:"󰀻",page:"apps"},{glyph:"󰖟",cmd:"brave-origin"},{glyph:"󰉋",cmd:"env GSK_RENDERER=cairo nautilus --new-window"},{glyph:"󰆍",cmd:"foot"},{glyph:"󰷈",cmd:"foot -e nvim"},{glyph:"󰍛",cmd:"foot -e btop"}]
+    IconButton {required property var modelData;implicitWidth:43;implicitHeight:43;glyph:modelData.glyph;onPressed:{root.action(modelData);root.dockOpen=false}}
+   }
+  }
+ }
+ PanelWindow {
+  visible:root.toastTitle!==""
+  anchors{top:true;right:true}
+  margins{top:38;right:8}
+  implicitWidth:Math.min(350,screen?screen.width-16:350);implicitHeight:110
+  exclusionMode:ExclusionMode.Ignore
+  WlrLayershell.layer:WlrLayer.Overlay
+  WlrLayershell.namespace:"nexo-s10-toast"
+  color:"transparent"
+  Rectangle {anchors.fill:parent;color:root.bg;border.color:root.accent;radius:7}
+  Column {anchors.fill:parent;anchors.margins:12;spacing:6
+   Text {width:parent.width;text:root.toastTitle;color:root.fg;font.family:root.mono;font.pixelSize:14;font.bold:true;elide:Text.ElideRight;textFormat:Text.PlainText}
+   Text {width:parent.width;text:root.toastBody;color:root.fg;opacity:.85;font.pixelSize:12;wrapMode:Text.Wrap;maximumLineCount:3;elide:Text.ElideRight;textFormat:Text.PlainText}
+  }
+  MouseArea{anchors.fill:parent;onClicked:root.toastTitle=""}
+ }
+ PanelWindow {
+  id:menu
+  visible:root.page!==""
+  implicitWidth:Math.min(570,screen?screen.width-24:570)
+  implicitHeight:Math.min(540,screen?screen.height-110:540)
+  exclusionMode:ExclusionMode.Ignore
+  WlrLayershell.layer:WlrLayer.Overlay
+  WlrLayershell.namespace:"nexo-s10-menu"
+  WlrLayershell.keyboardFocus:WlrKeyboardFocus.OnDemand
+  color:"transparent"
+  Rectangle {anchors.fill:parent;color:root.bg;border.width:2;border.color:root.accent;radius:9}
+  ColumnLayout {anchors.fill:parent;anchors.margins:16;spacing:10
+   RowLayout {Layout.fillWidth:true
+    IconButton {glyph:root.page==="root"?"󰣇":"󰁍";onPressed:root.open("root")}
+    Text {Layout.fillWidth:true;text:root.page==="root"?"Go":root.page==="style"?"Appearance":root.page.charAt(0).toUpperCase()+root.page.slice(1);color:root.fg;font.family:root.mono;font.pixelSize:21;font.bold:true}
+    Text {text:root.data.theme; color:root.muted;opacity:0.72;font.family:root.mono;font.pixelSize:11}
+    IconButton {glyph:"󰅖";onPressed:root.open("")}
+   }
+   Rectangle {visible:root.page!=="audio";Layout.fillWidth:true;Layout.preferredHeight:43;radius:5;color:root.raised
+    Text {anchors.left:parent.left;anchors.leftMargin:12;anchors.verticalCenter:parent.verticalCenter;text:"󰍉";color:root.accent;font.family:root.mono;font.pixelSize:18}
+    TextInput {id:search;anchors.fill:parent;anchors.leftMargin:43;anchors.rightMargin:12;verticalAlignment:TextInput.AlignVCenter;color:root.fg;font.family:root.mono;font.pixelSize:14;text:root.query;onTextEdited:root.query=text;selectByMouse:true
+     Keys.onEscapePressed:root.open(root.page==="root"?"":"root")
+     Keys.onDownPressed:{root.chosen=Math.max(0,Math.min(root.matches.length-1,root.chosen+1));list.positionViewAtIndex(root.chosen,ListView.Contain)}
+     Keys.onUpPressed:{root.chosen=Math.max(0,root.chosen-1);list.positionViewAtIndex(root.chosen,ListView.Contain)}
+     Keys.onReturnPressed:root.action(root.matches[root.chosen])
+    }
+    Text {anchors.left:parent.left;anchors.leftMargin:43;anchors.verticalCenter:parent.verticalCenter;text:"Buscar…";visible:search.text.length===0;color:root.muted;opacity:0.72;font.family:root.mono;font.pixelSize:14}
+   }
+   ColumnLayout {visible:root.page==="audio"; Layout.fillWidth:true;Layout.fillHeight:true; spacing:16
+    Repeater {model:[{name:"Salida · altavoz",node:root.sink},{name:"Entrada · micrófono",node:root.mic}]
+     delegate:Rectangle {required property var modelData;Layout.fillWidth:true;Layout.preferredHeight:110;color:root.raised;radius:6
+      ColumnLayout {anchors.fill:parent;anchors.margins:12
+       Text {text:modelData.name;color:root.fg;font.family:root.mono;font.pixelSize:15}
+       RowLayout {Layout.fillWidth:true
+        IconButton {glyph:modelData.node?.audio?.muted?"󰖁":"󰕾";onPressed:if(modelData.node?.audio)modelData.node.audio.muted=!modelData.node.audio.muted}
+        Slider {Layout.fillWidth:true;from:0;to:1;value:modelData.node?.audio?.volume||0;enabled:!!modelData.node?.audio;onMoved:if(modelData.node?.audio)modelData.node.audio.volume=value}
+        Text {text:Math.round((modelData.node?.audio?.volume||0)*100)+"%";color:root.fg;font.family:root.mono;font.pixelSize:14}
+       }
+       Text {text:modelData.node?.description||"No disponible";color:root.fg;opacity:.7;font.pixelSize:11}
+      }
+     }
+    }
+    Item {Layout.fillHeight:true}
+   }
+   ListView {id:list;visible:root.page!=="audio";Layout.fillWidth:true;Layout.fillHeight:true;clip:true;spacing:3;model:root.matches
+    delegate:Rectangle {id:entry;required property var modelData;required property int index;width:ListView.view.width;height:root.page==="root"?36:48;radius:5;color:root.chosen===index?root.raised:"transparent"
+     RowLayout {anchors.fill:parent;anchors.leftMargin:10;anchors.rightMargin:10;spacing:12
+      Item {Layout.preferredWidth:30;Layout.preferredHeight:30
+       Image {id:appicon;anchors.fill:parent;source:entry.modelData.image|| (entry.modelData.icon?Quickshell.iconPath(entry.modelData.icon,true):"");fillMode:Image.PreserveAspectFit;visible:status===Image.Ready}
+       Text {anchors.centerIn:parent;visible:!appicon.visible;text:entry.modelData.glyph||"󰀻";font.family:root.mono;font.pixelSize:22;color:root.accent}
+      }
+      Column {Layout.fillWidth:true;spacing:2
+       Text {width:parent.width;text:entry.modelData.name;textFormat:Text.PlainText;color:root.fg;font.family:root.mono;font.pixelSize:14;elide:Text.ElideRight}
+       Text {width:parent.width;text:entry.modelData.detail||"";textFormat:Text.PlainText;color:root.muted;opacity:0.72;font.family:root.mono;font.pixelSize:10;elide:Text.ElideRight;visible:text!=="" && root.page!=="root"}
+      }
+      Text {text:entry.modelData.page!==undefined?"󰅂":"";color:root.accent;font.family:root.mono;font.pixelSize:16}
+     }
+     MouseArea {anchors.fill:parent;hoverEnabled:true;onEntered:root.chosen=entry.index;onClicked:root.action(entry.modelData)}
+    }
+   }
+   RowLayout {Layout.fillWidth:true
+    Text {Layout.fillWidth:true;text:"↑ ↓  Navegar     Enter  Abrir     Esc  Volver";color:root.muted;opacity:0.72;font.family:root.mono;font.pixelSize:10}
+    Text {text:root.matches.length+" · NEXO";color:root.muted;opacity:0.72;font.family:root.mono;font.pixelSize:10}
+   }
+  }
+  onVisibleChanged:if(visible)focusTimer.restart()
+ }
+}
